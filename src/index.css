@@ -1,0 +1,41 @@
+@import "tailwindcss";
+
+@theme {
+  --animate-marquee: marquee 30s linear infinite;
+  --animate-slow-zoom: slow-zoom 20s ease-in-out infinite alternate;
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  @keyframes slow-zoom {
+    from { transform: scale(1); }
+    to { transform: scale(1.1); }
+  }
+}
+
+@layer base {
+  :root {
+    --font-serif: 'Playfair Display', serif;
+    --font-sans: 'Inter', sans-serif;
+  }
+
+  body {
+    @apply bg-white text-gray-900 font-sans;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif uppercase tracking-widest;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply px-8 py-3 bg-black text-white uppercase tracking-widest text-xs transition-all duration-300 hover:bg-gray-800 disabled:bg-gray-400;
+  }
+
+  .nav-link {
+    @apply text-sm uppercase tracking-widest hover:opacity-70 transition-opacity;
+  }
+}
